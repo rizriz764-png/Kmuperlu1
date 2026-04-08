@@ -1,0 +1,873 @@
+echo "# Kmuperlu1" >> README.md 
+git init 
+git add README.md 
+git commit -m "first commit" 
+git branch -M main 
+git remote add origin https://github.com/rizriz764-png/Kmuperlu1.git
+ git push -u origin main
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Belanja Hemat di Shopee | Rekomendasi Produk Afiliasi</title>
+    <meta name="description" content="Temukan produk pilihan terbaik dari berbagai kategori: Elektronik, Fashion, Buku, Makanan, dan lainnya. Dapatkan harga spesial dan diskon melalui link afiliasi Shopee!">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%);
+            color: #0f172a;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #fff9f0 0%, #ffffff 100%);
+            padding: 2.5rem 1.5rem;
+            border-radius: 3rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+            border: 1px solid rgba(238, 77, 45, 0.15);
+        }
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #ee4d2d, #f97316);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.3px;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: #334155;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        .shopee-badge {
+            display: inline-block;
+            background: #ee4d2d10;
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #ee4d2d;
+            border: 1px solid #ee4d2d30;
+            margin-top: 1rem;
+        }
+
+        /* Filter Kategori */
+        .filter-section {
+            margin-bottom: 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            align-items: center;
+        }
+        .filter-btn {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 0.6rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #1e293b;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+        .filter-btn i {
+            margin-right: 6px;
+            font-style: normal;
+        }
+        .filter-btn:hover {
+            background: #fff1ed;
+            border-color: #ee4d2d;
+            transform: translateY(-2px);
+        }
+        .filter-btn.active {
+            background: #ee4d2d;
+            border-color: #ee4d2d;
+            color: white;
+            box-shadow: 0 8px 18px -6px rgba(238,77,45,0.4);
+        }
+        .product-count {
+            background: #eef2ff;
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-left: 0.5rem;
+            color: #1e40af;
+        }
+
+        /* Grid Produk */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        /* Card Produk */
+        .product-card {
+            background: #ffffff;
+            border-radius: 1.75rem;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f0f0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 36px -12px rgba(0, 0, 0, 0.2);
+            border-color: #fee2e2;
+        }
+
+        /* Badge nomor urut */
+        .product-number {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #ee4d2d;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            z-index: 2;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border: 2px solid white;
+            font-family: monospace;
+        }
+
+        /* Gambar produk */
+        .product-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            background-color: #f9f9fc;
+            transition: transform 0.4s ease;
+            display: block;
+        }
+        .img-wrapper {
+            overflow: hidden;
+            background: #f1f5f9;
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.03);
+        }
+
+        /* Konten */
+        .product-info {
+            padding: 1.2rem 1rem 1.4rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            color: #334155;
+            width: fit-content;
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+        }
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+            color: #0f172a;
+        }
+        .product-desc {
+            font-size: 0.85rem;
+            color: #475569;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            flex: 1;
+        }
+        .price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #ee4d2d;
+            margin: 0.5rem 0 0.8rem;
+        }
+        .price small {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #64748b;
+        }
+        .affiliate-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #ee4d2d;
+            color: white;
+            padding: 0.7rem 1rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+        .affiliate-btn:hover {
+            background: #d93c1c;
+            transform: scale(0.98);
+            box-shadow: 0 4px 12px rgba(238,77,45,0.4);
+        }
+        .affiliate-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Footer & disclaimer */
+        .footer {
+            margin-top: 4rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #5b6e8c;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 2rem;
+        }
+
+        /* No products message */
+        .no-products {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 2rem;
+            grid-column: 1 / -1;
+            color: #64748b;
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .products-grid {
+                gap: 1.2rem;
+            }
+            .filter-btn {
+                padding: 0.4rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Header Branding -->
+    <div class="hero">
+        <h1>✨ Rekomendasi Belanja Hemat ✨</h1>
+        <p>Dapatkan produk berkualitas + harga terbaik melalui <strong>link afiliasi Shopee</strong>. Klik & belanja langsung dapat diskon eksklusif!</p>
+        <div class="shopee-badge">🛍️ Official Affiliate Partner</div>
+    </div>
+
+    <!-- Filter Kategori dengan nomor dan kategori jelas -->
+    <div class="filter-section">
+       <button class="filter-btn active" data-filter="topi">🎩topi</button>
+        <button class="filter-btn active" data-filter="baju">🥋baju</button>
+        <button class="filter-btn active" data-filter="all">🏷️ Semua Produk</button>
+        <button class="filter-btn" data-filter="celana"> 👖 celana</button>
+        <button class="filter-btn" data-filter="gelang">💍gelang</button>
+        <button class="filter-btn" data-filter="jam tangan">⌚jam tangan</button>
+        <button class="filter-btn" data-filter="sepatu">⛸️sepatu</button>
+        <button class="filter-btn" data-filter="hijab">🧕 hijab</button>
+        <button class="filter-btn" data-filter="skincare">🧴skincare</button>
+        <button class="filter-btn" data-filter="slinbag">👜slinbag</button>
+        <div class="product-count" id="productCount">14 produk</div>
+    </div>
+
+    <!-- Grid Produk (setiap produk punya nomor urut, kategori, gambar, link afiliasi) -->
+    <div class="products-grid" id="productsGrid">
+        <!-- 1. Smartphone Samsung Galaxy - Elektronik -->
+        <div class="product-card" data-category="skincare">
+            <div class="product-number">1</div>
+            <div class="img-wrapper">
+                <img class="product-img" src="https://photos.app.goo.gl/WLjR874Fm2kLBu2t9"    alt="Khaf" loading="lazy">
+            </div>
+            <div class="product-info">
+                <span class="category-badge">skincare</span>
+                <h3 class="product-title">Kahf Eau de Toilette Revered</h3>
+                <p class="product-desc">Kahf Eau de Toilette Revered Oud 35ml Parfum Pria Tahan Lama. </p>
+                <div class="price">Rp10.000 <small>+ diskon</small></div>
+                <a href="https://s.shopee.co.id/9AKSzR4ESy" class="affiliate-btn" target="_blank" rel="noopener sponsored">🛒 Beli di Shopee →</a>
+            </div>
+        </div>
+
+        <!-- 2. Kemeja Pria Lengan Panjang - Fashion -->
+        <div class="product-card" data-category="slinbag">
+            <div class="product-number">2</div>
+            <div class="img-wrapper">
+                <img class="product-img" src="https://photos.app.goo.gl/FaGh4WzLn67vefDz7"  alt="indooms" loading="lazy">
+            </div>
+            <div class="product-info">
+                <span class="category-badge">slinbag</span>
+                <h3 class="product-title">indooms tas kulit</h3>
+                <p class="product-desc">INDOOMS Tas kulit dengan penutup rantai kecil dan portabel, tas bahu, tas selempangTekstur Kulit: lainnya
+Dikirim Dari: KOTA JAKARTA BARAT
+​Selamat datang di INDOOMS official store 100% asli
+​-Bahan: kulit PU
+-Warna: BLACK / KHAKI / PINK / BROKEN WHITE
+​Semua foto produk kami adalah foto asli, diambil oleh produk asli.
+​Info: Untuk Box dan Paperbag dijual secara terpisah
+​Note:
+Jika ada pertanyaan bisa langsung hubungi kami
+​-Ada kesalahan 1-2 cm dalam pengukuran manual produk, harap dipahami.
+​-Produk dalam stok, Anda dapat memesan secara langsung.
+​-Jika karena alasan tertentu kami tidak dapat mengirimkannya tepat waktu, kami akan memberi tahu Anda.. </p>
+                <div class="price">Rp200.000<small>+ cashback</small></div>
+                <a href="https://s.shopee.co.id/9fGjdqKfYi" class="affiliate-btn" target="_blank" rel="noopener sponsored">🛒 Beli di Shopee →</a>
+            </div>
+        </div>
+
+        <!-- 3. Sepatu Sneakers Pria/Wanita - Fashion -->
+        <div class="product-card" data-category="slinbag">
+            <div class="product-number">3</div>
+            <div class="img-wrapper">
+                <img class="product-img" src="https://photos.app.goo.gl/VS5PcQgibL6Vfydt9"   alt="tas selempang cowok" loading="lazy">
+            </div>
+            <div class="product-info">
+                <span class="category-badge">slinbag</span>
+                <h3 class="product-title">Highmore HEXA Original Tas</h3>
+                <p class="product-desc">.Highmore HEXA Tas Selempang Pria 3 in 1 Multifungsi Waterproof – Sling Bag Pria / Clutch Bag Pria / Handbag Pria
+​Highmore HEXA adalah tas selempang pria multifungsi 3 in 1 yang dapat digunakan sebagai sling bag pria, clutch bag pria, dan handbag pria dalam satu tas. Tas pria ini dirancang dengan desain minimalis, maskulin, dan modern sehingga cocok digunakan untuk berbagai aktivitas seperti kerja, kuliah, nongkrong, hingga traveling.
+​Jika Anda mencari tas selempang pria kecil yang praktis, ringan, dan stylish, Highmore HEXA adalah pilihan yang tepat. Tas pria ini memiliki desain compact namun tetap mampu membawa berbagai kebutuhan penting sehari-hari.
+​Material waterproof premium membuat tas selempang pria ini lebih tahan terhadap cipratan air, sehingga lebih aman digunakan saat aktivitas outdoor atau saat cuaca hujan ringan.
+​Keunggulan Highmore HEXA Tas Selempang Pria:
+​3 in 1 Multifungsi
+​Tas pria ini dapat digunakan sebagai tas selempang pria, sling bag pria, clutch bag pria, dan handbag pria sesuai kebutuhan.
+​Desain Minimalis dan Maskulin
+​Desain tas pria modern yang cocok digunakan untuk gaya casual, semi formal, maupun outfit harian pria.
+​Material Waterproof Premium
+​Menggunakan bahan Bimo Waterproof Premium yang ringan, kuat, dan tahan cipratan air.<p>
+                <div class="price">Rp23.025<small>+ gratis ongkir</small></div>
+                <a href="https://s.shopee.co.id/2VnZ6m1GUF" class="affiliate-btn" target="_blank" rel="noopener sponsored">🛒 Beli di Shopee →</a>
+            </div>
+        </div>
+
+        <!-- 4. Laptop ASUS Vivobook - Elektronik -->
+        <div class="product-card" data-category="topi">
+            <div class="product-number">4</div>
+            <div class="img-wrapper">
+                <img class="product-img" src="https://photos.app.goo.gl/5Ska6AbEmcc84Vtf6"   alt="topi" loading="lazy">
+            </div>
+            <div class="product-info">
+                <span class="category-badge">topi</span>
+                <h3 class="product-title">Star+ Topi Baseball Pria Cap Bordir NY / Topi Baseball Cap NY MLB Pria Wanita Baseball Cap Tren Fashion unisex</h3>
+                <p class="product-desc">Topi Baseball Pria Cap Bordir NY / Topi Baseball Cap NY MLB Pria Wanita Baseball Cap Tren Fashion unisex
+​100% Brand New And High Quality IMPORT
+​100% Barang Sesuai dengan Foto (Real Pict)
+​Deskripsi Produk:
+​Material Katun
+​Bordiran Tebal
+​Berat 150 gram (Dengan Packing Box)
+​Ukuran Adjustable (bisa diperbesar dan diperkecil)
+​Lingkar Kepala 54-60 cm
+​Tinggi Topi 11 cm
+​UNISEX (Cowo / Cewe)
+​Ada TAG di dalam topi
+​Daily Activities Use.
+​Pengiriman setiap Senin sampai Sabtu, dengan ketentuan sebagai berikut:
+​Pesanan yang masuk sebelum jam 16:00, kami kirimkan pada hari yang sama
+​Pesanan yang masuk setelah jam 16:00, akan kami proses dan kirimkan pada hari berikutnya
+​(Jadi, kalau pesan setelah jam 16:00, jangan khawatir, kami tetap pastikan sampai ke kamu dengan cepat!)
+​PERHATIAN
+Barang yang sudah diproses tidak bisa dibatalkan, mohon cek kembali.</p>
+                <div class="price">Rp46.550<small>+ Diskon</small></div>
+                <a href="https://s.shopee.co.id/3qIwhSYfVG" class="affiliate-btn" target="_blank" rel="noopener sponsored" >🛒 Beli di Shopee →</a
+         </div>
+        </div>
+
+        <!-- 5. Buku Panduan Web Development - Buku -->
+        <div class="product-card" data-category="baju">
+            <div class="product-number">5</div>
+            <div class="img-wrapper">
+                <img class="product-img" src="https://photos.app.goo.gl/9x1QmsHJze92ULA7A"  alt="Buku Web Development" loading="lazy">
+            </div>
+            <div class="product-info">
+                <span class="category-badge">baju</span>
+                <h3 class="product-title">GAMIS CERUTY MIX BRUKAT MEWAH ELEGAN NASHITA DRESS FASHION WANITA KEKINIAN GAMIS KONDANGAN</h3>
+                <p class="product-desc">produks terbaru 2025 by Roza_collection123
+100% real pick dan amanah
+menggunakan bahan berkualitas super premium
+geser gambar jika pilih warna lainnya
+jika ada yg ingin ditanyakan silahkan chat admin ya kak
+​nama produk: NASHITA DRESS. BL
+bahan: ceruty babydoll mix brukat
+​detail produk:
+​zipper depan
+​wudhu friendly
+​tali pinggang terpisah
+​busui friendly
+​outer terpisah
+​warna:
+​hitam
+​sky blue
+​army
+​dark grey
+​lavender
+​maroon
+​mocca
+​ukuran S M L XL XXL XXXL
+​size S
+lingkar dada 95 cm
+panjang dress 135 cm
+size M
+lingkar dada 100 cm
+panjang dress 135 cm
+​size L
+lingkar dada 105 cm
+panjang dress 135 cm
+​size XL
+lingkar dada 110 cm
+panjang dress 138 cm
+​size XXL
+lingkar dada 115 cm
+panjang dress 140 cm
+​size XXXL
+lingkar dada: 120 cm
+panjang dress: 140 cm.</p>
+                <div class="price">Rp118.655<small>+ voucher</small></div>
+                <a href="https://s.shopee.co.id/qfL87Nlv5"  class="affiliate-btn" target="_blank" rel="noopener sponsored" >🛒 Beli di Shopee →</a>
+            </div>
+        </div>
+
+        <!-- 6. Keripik Singkong Pedas Manis - Makanan -->
+        <div class="product-card" data-category="celana">
+            <div class="product-number">6</div>
+            <div class="img-wrapper">
+                <img class="product-img" src="https://photos.app.goo.gl/eiUMxiKaaFeTvvj29" alt="celana" loading="lazy">
+            </div>
+            <div class="product-info">
+                <span class="category-badge">celana</span>
+                <h3 class="product-title">Celana Jeans Panjang Pria Baggy Jeans Pria Jumbo Celana Jeans Gombrong Skena</h3>
+                <p class="product-desc">​#HARAP DIBACA#
+** REQUES UKURAN HARAP TULIS DINOTE PESANAN*
+Celana Jeans reguler basic saat ini merupakan salah satu pilihan terbaik dan merupakan must-have bagi para pria. Dan di design Fashionable untuk dipakai berbagai aktifitas baik indoor ataupun outdoor Bahan Jeans ini tebal, nyaman dipakai, dingin, tidak luntur, tidak berbulu dan kuat dipakai bertahun-tahun.
+​Model trandy recomended banget buat santai namun tetap modis. Cocok buat jalan² / OOTD / Traveling / Acara Formal / Nongkrong bareng temen
+​BB Rekomendasi biar gombrong
+​SIZE 27-28 BB 30-42 Kg
+​SIZE 29-30 BB 42-52 Kg
+​SIZE 31-32 BB 52-62 Kg
+​SIZE 33-34 BB 62-72 Kg
+​SIZE 35-36 BB 72-82 Kg
+​SIZE 37-38 BB 82-92 Kg
+​Panjang celana -+ 100cm
+Pesifikasi produk:
+​- 13 Oz jeans denim
+​- Non stretch
+​- Button nikel & rivet nikel
+​- produk baru (sehingga lubang tempat kancing belum dilubangi, kalian bisa lubangi sendiri).</p>
+                <div class="price">Rp52.392<small>+ diskon</small></div>
+                <a href="https://s.shopee.co.id/70FyVaMJtv"   class="affiliate-btn" target="_blank" rel="noopener sponsored">🛒 Beli di Shopee →</a>
+            </div>
+            </div>
+    
+            <div class="product-card" data-category="celana">
+            <div class="product-number">7</div>
+            <div class="img-wrapper">
+                <img class="product-img" src="https://photos.app.goo.gl/2JVdzXX1ZZdMHoiM9"   alt="Joran pancing" loading="lazy">
+            </div>
+            <div class="product-info">
+                <span class="category-badge">celana</span>
+                <h3 class="product-title">Celana Skena Baggy Jeans Gombrong Wanita Highwaist Loose Hitam Panjang Celana Wisker Cewe Cowo</h3>
+                <p class="product-desc">.CELANA LOOSE BAGGY JEANS UNISEX
+​material : Jeans Denim Streatch
+wanita
+​Detail Size :
+​27
+Lingkar Pinggang : 69
+Lingkar Paha : 48
+Panjang Celana : 100
+​28
+Lingkar Pinggang : 72
+Lingkar Paha : 50
+Panjang Celana : 100
+​29
+Lingkar Pinggang : 75
+Lingkar Paha : 52
+Panjang Celana : 100
+​30
+Lingkar Pinggang : 78
+Lingkar Paha : 54
+Panjang Celana : 100
+​31
+Lingkar Pinggang : 81
+Lingkar Paha : 56
+Panjang Celana : 100
+​32
+Lingkar Pinggang : 84
+Lingkar Paha : 58
+Panjang Celana : 100
+33
+Lingkar Pinggang : 87
+Lingkar Paha : 60
+Panjang Celana : 100
+​34
+Lingkar Pinggang : 90
+Lingkar Paha : 62
+Panjang Celana : 100
+​*semua ukuran bisa berbeda 1-2 cm sebagaimana diproduksi massal
+*warna difoto bisa sedikit berbeda dengan fisik tergantung dari settingan display layar
+Note: Ulasan dibawah adalah ulasan produk celana jeans anak, karena etalase ini dulunya adalah produk celana anak, namun sekarang sudah berganti menjadi Celana Skena Baggy Jeans Gombrong Wanita Highwaist Loose Hitam Panjang Celana Wisker Cewe Cowo</p>
+                <div class="price">Rp76.224<small>+ diskon</small></div>
+                <a href="https://s.shopee.co.id/9zta59mb72" class="affiliate-btn" target="_blank" rel="noopener sponsored">🛒 Beli di Shopee →</a>
+            </div>
+        </div>
+        
+                    <div class="product-card" data-category="gelang">
+            <div class="product-number">8</div>
+            <div class="img-wrapper">
+                <img class="product-img" src="https://photos.app.goo.gl/FEyr9iAbsNfFArih6"     alt="Joran pancing" loading="lazy">
+            </div>
+            <div class="product-info">
+                <span class="category-badge">gelang</span>
+                <h3 class="product-title">Gelang Titanium Terlaris aksesoris wanita elegan model permata</h3>
+                <p class="product-desc">Gelang Tangan Wanita Titanium Elegan ini adalah pilihan sempurna untuk menambah pesona Anda sehari-hari. Dibuat dari bahan titanium berkualitas tinggi, gelang ini menawarkan keawetan dan keindahan yang luar biasa. Tidak perlu khawatir soal karat atau alergi, karena gelang ini dirancang untuk tahan air dan aman digunakan oleh semua orang. Tersedia dalam berbagai ukuran dan warna yang dapat disesuaikan dengan kebutuhan Anda. Model permata yang elegan membuatnya cocok untuk berbagai acara, baik formal maupun santai. Dengan desain yang menawan, gelang ini akan menambah kepercayaan diri Anda setiap kali memakainya. Jangan lewatkan kesempatan untuk memiliki aksesori yang unik dan berkualitas ini. Pilih ukuran dan warna favorit Anda dan rasakan perbedaannya</p>
+                <div class="price">Rp25.650<small>+ diskon</small></div>
+                <a href="https://s.shopee.co.id/8phch8f4o2"   class="affiliate-btn" target="_blank" rel="noopener sponsored">🛒 Beli di Shopee →</a>
+            </div>
+        </div>
+        
+                   <div class="product-card" data-category="gelang">
+            <div class="product-number">9</div>
+            <div class="img-wrapper">
+                <img class="product-img" src="https://photos.app.goo.gl/TbFQekg1EBbc1U848"    alt="Joran pancing" loading="lazy">
+            </div>
+            <div class="product-info">
+                <span class="category-badge">gelang</span>
+                <h3 class="product-title">Black Alpha - Nova Bracelet Gelang Titanium Pria Anti Karat Modern Stylish</h3>
+                <p class="product-desc">Black Alpha Titanium Steel Nova Bracelet
+​Gelang titanium dengan karakter.
+Dirancang untuk pria yang tenang, berkelas, dan gak perlu banyak bicara untuk menunjukkan dominasinya.
+​BlackAlpha bukan soal apa yang dipakai. Tapi aura yang dibawa.
+Wear the Aura.
+​Spesifikasi
+​Material: Titanium Steel
+​Panjang: 17cm, 19cm, 21cm, 23cm
+​Lebar: 8mm
+​Warna: Silver
+​PANDUAN PEMILIHAN UKURAN GELANG
+​Untuk kenyamanan saat dipakai, ukuran gelang sebaiknya tidak sama persis dengan lingkar pergelangan tangan.
+​Jika pergelangan tangan Anda 17 cm, disarankan pilih gelang ukuran 19 cm
+​Jika pergelangan tangan Anda 19 cm, disarankan pilih gelang ukuran 21 cm
+​Fitur Utama:
+​✔ Anti karat & tahan air – Dipakai seharian? Mandi? Kena keringat? Gak masalah.
+​✔ Hypoallergenic – Aman & nyaman untuk kulit sensitif.
+​✔ Multifungsi – Cocok untuk formal & kasual: meeting, dinner, atau sekadar hangout.
+​✔ Built to Last – Kualitas bahan & finishing premium, tetap awet dan gak kusam​
+✔ Hypoallergenic – Aman & nyaman untuk kulit sensitif.
+✔ Multifungsi – Cocok untuk formal & kasual: meeting, dinner, atau sekadar hangout.
+✔ Built to Last – Kualitas bahan & finishing premium, tetap awet dan gak kusam.
+​Kualitas Terjamin
+Setiap Gelang BlackAlpha dibuat dengan presisi tinggi & bahan pilihan.
+Disertai kartu garansi untuk menjamin kualitas, kenyamanan, dan ketenangan saat dipakai.
+​Kenapa Memilih BlackAlpha?
+Karena setiap pria layak bertumbuh.
+Bukan hanya terlihat lebih baik, tapi benar-benar menjadi lebih baik.
+BlackAlpha hadir sebagai pengingat – bahwa ketenangan, karakter, dan arah hidup adalah kekuatan sesungguhnya.
+​Ini bukan sekadar aksesoris. Tapi bagian dari perjalanan jadi versi terbaik diri.
+BlackAlpha. Wear the Aura.</p>
+                <div class="price">Rp53.200<small>+ diskon</small></div>
+                <a href="https://s.shopee.co.id/AAD0He7uxr"   class="affiliate-btn" target="_blank" rel="noopener sponsored">🛒 Beli di Shopee →</a>
+            </div>
+        </div>
+        
+           <div class="product-card" data-category="jam tangan">
+            <div class="product-number">10</div>
+            <div class="img-wrapper">
+                <img class="product-img" src="https://photos.app.goo.gl/d6Qxr2Fgejxdqifk8"     alt="Joran pancing" loading="lazy">
+            </div>
+            <div class="product-info">
+                <span class="category-badge">jam tangan</span>
+                <h3 class="product-title">OLEVS Jam Tangan Pria Anti Air Original Stainless Steel Chrono Aktif Cowok Luminous Kalender</h3>
+                <p class="product-desc">Selamat datang di OPK.Official-Store
+Kami berjanji Jam Tangan Asli 100% Stok Siap
+Pengiriman Cepat Kemasan Bagus Garansi 1 Tahun
+​Pengiriman: Pesanan akan dikirim dalam waktu 12 jam.
+Kedatangan: 2 hingga 3 hari kerja setelah.
+Purna Jual: Jika jam tangan Anda memiliki masalah kualitas atau Anda tidak puas, kami menawarkan Pengembalian Penuh.
+Grosir & reseller dipersilakan.
+Harap Anda menikmati belanja Anda.
+​【Fungsi】
+↓
+Tanggal otomatis
+tahan air 30m
+Bercahaya dalam gelap
+​【Menjamin】
+​Kami berjanji Garansi 1 Tahun.
+​Jika jam tangan Anda memiliki masalah kualitas atau Anda tidak puas, kami menawarkan Pengembalian Penuh.
+​Jika Anda memiliki pertanyaan, Anda dapat merasa bebas untuk menghubungi saya.
+​【Paket berisi】
+1 x Jam Tangan Asli
+1 x Kotak Jam Tangan Hitam
+1 x Sesuaikan alat
+1 x Panduan Pengguna (Kartu Garansi)
+1 x Label olevs asli​
+【Fitur】
+​Model Merek: OLEVS 2858
+​Masa garansi: Dalam waktu satu tahun
+​Gerakan arloji: Gerakan kuarsa import
+​Lensa arloji: Kaca kristal keras dengan lapisan film
+​Bahan casing: Baja tahan karat
+​Bahan tali: Baja tahan karat
+​Bentuk dial: Bulat
+​Mode tampilan: Jenis penunjuk
+​Dengan tombol: Tombol kupu-kupu
+​Detail Dimensi:
+​Berat arloji: 123g
+​Diameter panggil: 41 mm
+​Ketebalan panggil: 11 mm
+​Panjang tali: 200 mm
+​Perhatian:
+​Perkenankan penyimpangan ukuran kecil karena pengukuran manusia.
+​Tahan air normal 30m: cuci tangan, penggunaan sehari-hari tahan air, tidak cocok untuk berenang, berendam, dan menyelam dalam.
+​Layanan Pelanggan 100%:
+​Kami adalah produsen asli.
+​Semua produk 100% Baru & Asli.
+​Kami berkomitmen untuk menawarkan produk dengan kualitas terbaik dengan harga yang wajar.
+​Pasti didedikasikan untuk menawarkan pengalaman pelanggan yang baik!</p>
+                <div class="price">Rp223.294<small>+ diskon</small></div>
+                <a href="https://s.shopee.co.id/5q417kRP9B"   class="affiliate-btn" target="_blank" rel="noopener sponsored">🛒 Beli di Shopee →</a>
+            </div>
+        </div>
+        
+                   <div class="product-card" data-category="jam tangan">
+            <div class="product-number">11</div>
+            <div class="img-wrapper">
+                <img class="product-img" src="https://photos.app.goo.gl/bqgEwKYB5D5mGHcR6"   alt="Joran pancing" loading="lazy">
+            </div>
+            <div class="product-info">
+                <span class="category-badge">jam tangan</span>
+                <h3 class="product-title">Sunlifex Jam Tangan Wanita 6015 Kecil Elegan Simpel Analog Korea Jam Tangan Cewek Original</h3>
+                <p class="product-desc"​>▶ ORIGINAL SUNLIFEX 💯
+▶ ORI PAKET:
+1 x Jam tangan + Kotak + Label Merek + Kartu Garansi
+​▶ Spesifikasi Produk
+​Merek: Sunlifex
+​Model: 6015
+​Gaya: Fashion, Anggun, Santai
+​Diameter Dial: 27.5*28.2mm
+​Tebal Kasus: 8mm
+​Lebar Band: 12mm
+​Panjang Band: 212mm
+​Bentuk pelat jam: Persegi
+​Bahan tali: Paduan
+​Bahan Dial: Paduan
+​Dial Front Cover: Kaca
+​Anti Air: Anti air untuk sehari-hari
+​Waktu Garansi: 1 Tahun
+​💖💖 kami harap kamu menyukai pesanan yang telah kamu terima kak! Jangan lupa follow akun kami dan berikan ulasan serta 5 bintang untuk produk yg telah kamu beli ya! Terima kasih dan semoga hari kakak menyenangkan.💖💖</p>
+                <div class="price">Rp78.000<small>+ diskon</small></div>
+                <a href="https://i.postimg.cc/tJfmr12P/id-11134207-7rasd-m1nsh0eircdb9f.png"      class="affiliate-btn" target="_blank" rel="noopener sponsored">🛒 Beli di Shopee →</a>
+            </div>
+        </div>
+        
+                   <div class="product-card" data-category="sepatu">
+            <div class="product-number">12</div>
+            <div class="img-wrapper">
+                <img class="product-img" src="https://photos.app.goo.gl/vvXXmEtYNTgUvyP3A"    alt="sepatu" loading="lazy">
+            </div>
+            <div class="product-info">
+                <span class="category-badge">sepatu</span>
+                <h3 class="product-title">Luxus Siwon Sepatu Wanita Sepatu Sneakers Sporty Casual - 22011</h3>
+                <p class="product-desc">SELAMAT DATANG DI TOKO RESMI LUXUS OFFICIAL STORE
+​LUXUS merupakan brand sepatu dengan model kekinian yang cocok untuk berbagai aktivitas keseharian (kerja, kuliah, sekolah, olahraga, jalan-jalan, dan lainnya), serta cocok untuk OOTD maupun mix & match dengan berbagai outfit. Sepatu nyaman dengan harga terjangkau yang anti slip dengan kualitas terjamin.
+​Informasi produk seperti ukuran insol, berat, tinggi, pola (naik/turun/normal), dan bahan produk bisa dicek pada foto deskripsi.
+​Jadwal pengiriman:
+Hari Senin s/d. Sabtu
+​Jasa kirim reguler & Cargo : maksimal payment pukul 16:00 WIB dikirim di hari yang sama.
+​Jasa kirim Instan : maksimal payment pukul 15.00 WIB
+​Jasa kirim Sameday : maksimal payment pukul 14.00
+Hari Minggu & tanggal merah pesanan diproses di hari kerja berikutnya. Pengiriman dari kota Tangerang.
+​Jadwal live:
+24 jam / 7 Hari, nikmati berbagai promo tambahan jika pembelian melalui LIVE toko kami.
+​Produk dikirim sudah termasuk kardus, apabila ingin menambah bubble wrap/ kartu ucapan/ kardus berwarna/ kaos kaki bisa cek di etalase "ADD ON" toko kami, wajib dipesan bersamaan dengan pembelian produk dalam 1 nomor transaksi
+GARANSI
+Kami menyediakan garansi pada kasus seperti produk yang dikirim salah, item kurang, salah kirim size/warna, size kebesaran/kekecilan, produk cacat/rusak, serta kendala produk lainnya. Harap tidak langsung memberikan penilaian dan ulasan, silahkan chat ke admin toko kami terlebih dahulu agar dipandu mendapatkan solusi terbaik dari tim kami.
+​Happy shopping & have a nice day!.</p>
+                <div class="price">Rp139.499<small>+ diskon</small></div>
+                <a href="https://s.shopee.co.id/2BAilGUIIo"    class="affiliate-btn" target="_blank" rel="noopener sponsored">🛒 Beli di Shopee →</a>
+            </div>
+        </div>
+        
+                   <div class="product-card" data-category="sendal">
+            <div class="product-number">13</div>
+            <div class="img-wrapper">
+                <img class="product-img" src="https://photos.app.goo.gl/Xb7TCU4rSxi9xuFn8"     alt="Joran pancing" loading="lazy">
+            </div>
+            <div class="product-info">
+                <span class="category-badge">sendal</span>
+                <h3 class="product-title">FENTINA Sandal Kodok Wanita Kekinian Sandal Fuji Sandal Baim Wedges Sandal Jelly Wanita Anti-selip</h3>
+                <p class="product-desc">Bahan: EVA
+Tinggi: 8.5cm
+​Deskripsi Produk:
+​Desain Out-sole anti slip, membuat tidak mudah tergelincir.
+​Terbuat dari bahan EVA yang ringan dan nyaman.
+​Terlihat berat tapi sebenarnya ringan, nyaman dan lembut.
+​Sol dalam dapat dilepas sehingga tidak menampung air dan tidak berbau.
+​Sudah free Aksesoris yang dapat dilepas dan dipasang kembali.
+​Ukuran: 36-41
+Bahan: Eva Phylon
+​36/37 = Foot length 23.0cm
+​38/39 = Foot length 24.0cm
+​40/41 = Foot length 25.0cm</p>
+                <div class="price">Rp152.000<small>+ diskon</small></div>
+                <a href="https://s.shopee.co.id/3B3FxAOnph"  class="affiliate-btn" target="_blank" rel="noopener sponsored">🛒 Beli di Shopee →</a>
+            </div>
+        </div>
+        
+                   <div class="product-card" data-category="sendal">
+            <div class="product-number">14</div>
+            <div class="img-wrapper">
+                <img class="product-img" src="https://photos.app.goo.gl/Svn1vcK7WctpdwYJ9"    alt="Joran pancing" loading="lazy">
+            </div>
+            <div class="product-info">
+                <span class="category-badge">sendal</span>
+                <h3 class="product-title">ACESC Sandal Pria Dewasa Sendal Slop Pria Karet Anti Slip Dan Sepatu Fuji Selop Import Nyaman Jibbitz </h3>
+                <p class="product-desc">Coolrain Sandal Kodok Unisex Terbaru Slop Sendal Fuji Polos Viral Jibbitz Outdoor Wedges Jelly Fashionable
+​Lengkapi penampilan anda dengan sandal terbaru dari COOLRAIN, sandal dengan design casual dan elegant sangat cocok untuk santai maupun acara formal, sandal dengan kualialitas bagus membuat anda semakin pede saat OOTD.
+​DESKRIPSI PRODUK :
+​Warna : Putih, Hitam
+​Bahan : EVA Berkualitas
+​36/37 : 23cm
+​38/39 : 24cm
+​40/41 : 25cm
+​39/40 : 25cm  41-42 : 26cm  43-44 : 27cm
+​Sandal Tidak Meleyot
+​Bagian atas yang nyaman, tidak pengap untuk dipakai dalam waktu lama
+​Desain partikel di sandal, non-slip dan tahan lama
+​Insole tiga dimensi, pas dengan telapak kaki dan elastis
+​MOHON DI BACA :
+KOMPLAIN tanpa video pembukaan tidak di anggap sah. Seller TIDAK BERTANGGUNG JAWAB atas segala kerusakan yang terjadi pada pengiriman
+​Cool rain Sandal Kodok Unisex Terbaru Slop Sendal Fuji Polos Viral Jibbitz Outdoor Wedges Jelly Fashionable</p>
+                <div class="price">Rp29.990<small>+ diskon</small></div>
+                <a href="https://s.shopee.co.id/5L7kXBg0W8"  class="affiliate-btn" target="_blank" rel="noopener sponsored">🛒 Beli di Shopee →</a>
+            </div>
+        </div>
+        
+        
+        
+        
+
+    <div class="footer">
+        <p>🔗 *Link afiliasi mengarah langsung ke Shopee. Harga & ketersediaan dapat berubah sewaktu-waktu. Kami mendapat komisi dari pembelian melalui tautan ini tanpa biaya tambahan untuk Anda.</p>
+        <p style="margin-top: 10px;">© 2025 Rekomendasi Belanja — Temukan penawaran terbaik hanya di Shopee</p>
+    </div>
+</div>
+
+      
+        
+
+<script>
+    (function() {
+        // Ambil semua card produk
+        const cards = document.querySelectorAll('.product-card');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productCountSpan = document.getElementById('productCount');
+        
+        // Fungsi update jumlah tampilan & filter
+        function filterProducts(category) {
+            let visibleCount = 0;
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'flex';   // tampilkan card
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            // Update teks jumlah produk
+            productCountSpan.innerText = visibleCount + ' produk';
+            if (visibleCount === 0) {
+                // Jika tidak ada produk tampilkan pesan di grid (opsional)
+                const grid = document.getElementById('productsGrid');
+                let noProductMsg = document.querySelector('.no-products-message');
+                if (!noProductMsg) {
+                    const msgDiv = document.createElement('div');
+                    msgDiv.className = 'no-products no-products-message';
+                    msgDiv.innerHTML = '<p>😕 Tidak ada produk dalam kategori ini. Silakan pilih kategori lain.</p>';
+                    grid.appendChild(msgDiv);
+                } else {
+                    noProductMsg.style.display = 'block';
+                }
+            } else {
+                const existingMsg = document.querySelector('.no-products-message');
+                if (existingMsg) existingMsg.style.display = 'none';
+            }
+        }
+
+        // Event listener untuk setiap tombol filter
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // hapus class active dari semua tombol
+                filterBtns.forEach(bt => bt.classList.remove('active'));
+                this.classList.add('active');
+                const filterValue = this.getAttribute('data-filter');
+                filterProducts(filterValue);
+            });
+        });
+
+        // inisialisasi: tampilkan semua produk (all)
+        filterProducts('all');
+        
+        // tambahan efek smooth untuk tombol affiliate (bisa juga tanpa)
+        // memastikan semua link afiliasi membuka tab baru dengan aman
+        const allAffLinks = document.querySelectorAll('.affiliate-btn');
+        allAffLinks.forEach(link => {
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer sponsored');
+            // opsional: bisa menambahkan parameter tracking tambahan jika diperlukan
+            // tidak mengubah link demo agar tetap fungsional
+        });
+        
+        // Catatan: gambar dari picsum bersifat ilustrasi, ganti dengan gambar produk asli untuk performa lebih baik.
+    })();
+</script>
+
+<!-- Penjelasan singkat:
+     - Landing page menampilkan produk dengan nomor urut (1-6) dan kategori jelas (Elektronik, Fashion, Buku, Makanan)
+     - Setiap produk memiliki gambar ilustrasi (dapat diganti dengan gambar asli), tombol afiliasi yang mengarah ke link Shopee (dummy)
+     - Tersedia filter kategori untuk memudahkan navigasi
+     - Link afiliasi menggunakan contoh https://shopee.co.id/universal-link?affiliate=... (dapat disesuaikan dengan link afiliasi asli dari program Shopee Affiliate)
+     - Tampilan responsif, modern, dan ramah pengguna
+-->
+</body>
+</html>
